@@ -1,0 +1,55 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy web app into assets
+        run: |
+          rm -rf android/app/src/main/assets/www
+          mkdir -p android/app/src/main/assets
+          cp -r www android/app/src/main/assets/www
+      - name: تهيئة لمتصفح الشاشات الذكية القديم (WebView)
+        run: cd tools/oldwebview && npm i --no-audit --no-fund && node oldwebview.mjs ../../android/app/src/main/assets/www
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - name: Build
+        working-directory: android
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+          KS_PASSWORD: ${{ secrets.KS_PASSWORD }}
+          KS_ALIAS: qari
+          KS_FILE: qari-upload.jks
+        run: |
+          mkdir -p ../out
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASSWORD" ]; then
+            echo "$KS_B64" | tr -d ' \r\n' | base64 -d > qari-upload.jks
+            gradle :app:assembleRelease :app:bundleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk ../out/qari.apk
+            cp app/build/outputs/bundle/release/app-release.aab ../out/qari.aab
+            echo "KIND=موقّع بمفتاح الرفع (صالح لـ Google Play)" >> "$GITHUB_ENV"
+          else
+            unset KS_PASSWORD KS_B64
+            gradle :app:assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk ../out/qari.apk
+            echo "KIND=نسخة للتثبيت المباشر على الهاتف" >> "$GITHUB_ENV"
+          fi
+          ls -la ../out
+      - uses: actions/upload-artifact@v4
+        with: { name: qari-apk, path: out/ }
+      - name: Publish latest APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete qari-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create qari-latest out/* --title "قارئي — أحدث APK" \
+            --notes "$(printf 'qari.apk للتثبيت المباشر على هاتف أندرويد.\n\n%s' "$KIND")"

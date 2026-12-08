@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+def props = new Properties()
+def f = rootProject.file('keystore.properties')
+if (f.exists()) f.withInputStream { props.load(it) }
+def v = { String k, String e -> props.getProperty(k) ?: System.getenv(e) }
+def hasKey = v('storePassword', 'KS_PASSWORD') != null
+
+android {
+    namespace 'com.almaateeq.qari'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.almaateeq.qari'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            storeFile rootProject.file(v('storeFile', 'KS_FILE') ?: 'qari-upload.jks')
+            storePassword v('storePassword', 'KS_PASSWORD')
+            keyAlias v('keyAlias', 'KS_ALIAS') ?: 'qari'
+            keyPassword v('keyPassword', 'KS_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (hasKey) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    bundle { language { enableSplit = false } }
+    androidResources { noCompress += ['pdf', 'bcmap', 'woff2', 'docx'] }
+}
