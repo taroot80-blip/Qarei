@@ -1,4 +1,4 @@
-package com.almaateeq.qari;
+package com.almaateeq.qarei;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;

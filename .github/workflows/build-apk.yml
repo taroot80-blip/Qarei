@@ -27,29 +27,29 @@ jobs:
         env:
           KS_B64: ${{ secrets.KS_B64 }}
           KS_PASSWORD: ${{ secrets.KS_PASSWORD }}
-          KS_ALIAS: qari
-          KS_FILE: qari-upload.jks
+          KS_ALIAS: qarei
+          KS_FILE: qarei-upload.jks
         run: |
           mkdir -p ../out
           if [ -n "$KS_B64" ] && [ -n "$KS_PASSWORD" ]; then
-            echo "$KS_B64" | tr -d ' \r\n' | base64 -d > qari-upload.jks
+            echo "$KS_B64" | tr -d ' \r\n' | base64 -d > qarei-upload.jks
             gradle :app:assembleRelease :app:bundleRelease --no-daemon
-            cp app/build/outputs/apk/release/app-release.apk ../out/qari.apk
-            cp app/build/outputs/bundle/release/app-release.aab ../out/qari.aab
+            cp app/build/outputs/apk/release/app-release.apk ../out/qarei.apk
+            cp app/build/outputs/bundle/release/app-release.aab ../out/qarei.aab
             echo "KIND=موقّع بمفتاح الرفع (صالح لـ Google Play)" >> "$GITHUB_ENV"
           else
             unset KS_PASSWORD KS_B64
             gradle :app:assembleDebug --no-daemon
-            cp app/build/outputs/apk/debug/app-debug.apk ../out/qari.apk
+            cp app/build/outputs/apk/debug/app-debug.apk ../out/qarei.apk
             echo "KIND=نسخة للتثبيت المباشر على الهاتف" >> "$GITHUB_ENV"
           fi
           ls -la ../out
       - uses: actions/upload-artifact@v4
-        with: { name: qari-apk, path: out/ }
+        with: { name: qarei-apk, path: out/ }
       - name: Publish latest APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete qari-latest --yes --cleanup-tag 2>/dev/null || true
-          gh release create qari-latest out/* --title "قارئي — أحدث APK" \
-            --notes "$(printf 'qari.apk للتثبيت المباشر على هاتف أندرويد.\n\n%s' "$KIND")"
+          gh release delete qarei-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create qarei-latest out/* --title "قارئي — أحدث APK" \
+            --notes "$(printf 'qarei.apk للتثبيت المباشر على هاتف أندرويد.\n\n%s' "$KIND")"

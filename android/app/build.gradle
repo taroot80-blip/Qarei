@@ -7,10 +7,10 @@ def v = { String k, String e -> props.getProperty(k) ?: System.getenv(e) }
 def hasKey = v('storePassword', 'KS_PASSWORD') != null
 
 android {
-    namespace 'com.almaateeq.qari'
+    namespace 'com.almaateeq.qarei'
     compileSdk 36
     defaultConfig {
-        applicationId 'com.almaateeq.qari'
+        applicationId 'com.almaateeq.qarei'
         minSdk 24
         targetSdk 36
         versionCode 1
@@ -18,9 +18,9 @@ android {
     }
     signingConfigs {
         release {
-            storeFile rootProject.file(v('storeFile', 'KS_FILE') ?: 'qari-upload.jks')
+            storeFile rootProject.file(v('storeFile', 'KS_FILE') ?: 'qarei-upload.jks')
             storePassword v('storePassword', 'KS_PASSWORD')
-            keyAlias v('keyAlias', 'KS_ALIAS') ?: 'qari'
+            keyAlias v('keyAlias', 'KS_ALIAS') ?: 'qarei'
             keyPassword v('keyPassword', 'KS_PASSWORD')
         }
     }

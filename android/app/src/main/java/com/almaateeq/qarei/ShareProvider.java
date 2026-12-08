@@ -1,4 +1,4 @@
-package com.almaateeq.qari;
+package com.almaateeq.qarei;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 
 /** يقدّم الملف المُعَدّ للمشاركة (واتساب وغيره) من مجلد cache/share فقط. */
 public class ShareProvider extends ContentProvider {
-    public static final String AUTHORITY = "com.almaateeq.qari.files";
+    public static final String AUTHORITY = "com.almaateeq.qarei.files";
 
     private File fileFor(Uri uri) throws FileNotFoundException {
         String n = uri.getLastPathSegment();
