@@ -27,7 +27,7 @@ jobs:
         env:
           KS_B64: ${{ secrets.KS_B64 }}
           KS_PASSWORD: ${{ secrets.KS_PASSWORD }}
-          KS_ALIAS: qarei
+          KS_ALIAS: Qarei-upload
           KS_FILE: qarei-upload.jks
         run: |
           mkdir -p ../out
