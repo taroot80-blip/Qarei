@@ -34,3 +34,8 @@ android {
     bundle { language { enableSplit = false } }
     androidResources { noCompress += ['pdf', 'bcmap', 'woff2', 'docx'] }
 }
+
+dependencies {
+    // تحديثات Google Play من داخل التطبيق (مرن وإجباري)
+    implementation 'com.google.android.play:app-update:2.1.0'
+}

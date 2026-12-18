@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        InAppUpdates.attach(this);
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(BG);
         web = new WebView(this);
