@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#173a2b">
+<title>قارئي</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+  <symbol id="i-zin" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3M11 8.5v5M8.5 11h5"/></symbol>
+  <symbol id="i-zout" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3M8.5 11h5"/></symbol>
+  <symbol id="i-rot" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="13" rx="1.5"/><path d="M10 21h8.5a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9 7.5v5M6.5 10h5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M15 7H8.5a5 5 0 0 0 0 10H17"/><path d="M12 4L9 7l3 3" transform="translate(6 0) scale(-1 1) translate(-18 0)"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol>
+  <symbol id="i-ac" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
+  <symbol id="i-al" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
+  <symbol id="i-aj" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M10 18h10"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+</svg>
+
+<!-- الافتتاحية -->
+<div id="splash">
+  <div class="splash-stage">
+    <div class="splash-mark"></div>
+    <h1 class="splash-title">قارئي</h1>
+    <p class="splash-sub">وورد وPDF في يدك</p>
+  </div>
+</div>
+
+<!-- الرئيسية -->
+<main id="home" class="screen">
+  <header class="home-head">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>قارئي</h1>
+        <p>اقرأ ملفات وورد وPDF، وحرّرها، واحفظها</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card pop">
+      <button id="btnOpen" class="btn btn-gold btn-big"><svg><use href="#i-open"/></svg>افتح ملفًا</button>
+      <button id="btnNew" class="btn btn-mint btn-big"><svg><use href="#i-new"/></svg>مستند وورد جديد</button>
+      <p class="hero-note">يفتح ملفات <b>PDF</b> و<b>DOCX</b> من الهاتف أو من رسائل واتساب.</p>
+    </div>
+  </section>
+
+  <section class="recent">
+    <h2>آخر الملفات</h2>
+    <ul id="recentList" class="recent-list"></ul>
+    <div id="recentEmpty" class="empty pop" hidden>
+      <svg><use href="#i-file"/></svg>
+      <p>لا ملفات بعد. افتح ملفًا ليظهر هنا، وتعود إليه بلمسة.</p>
+    </div>
+  </section>
+  <input id="filePick" type="file" accept="application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.pdf,.docx" hidden>
+</main>
+
+<!-- القارئ -->
+<section id="viewer" class="screen" hidden>
+  <header class="v-head">
+    <button id="vBack" class="icon-btn" aria-label="رجوع"><svg><use href="#i-back"/></svg></button>
+    <button id="vTitle" class="v-title" aria-label="تغيير اسم الملف">
+      <span id="vKind" class="kind">PDF</span>
+      <span id="vName" class="v-name">ملف</span>
+      <svg class="pen"><use href="#i-pen"/></svg>
+    </button>
+    <button id="vSave" class="btn btn-gold btn-save"><svg><use href="#i-save"/></svg>حفظ</button>
+  </header>
+
+  <nav class="tools" id="tools">
+    <button data-act="zout"><svg><use href="#i-zout"/></svg><span>تصغير</span></button>
+    <button data-act="zin"><svg><use href="#i-zin"/></svg><span>تكبير</span></button>
+    <button data-act="edit" class="only-docx"><svg><use href="#i-pen"/></svg><span>تحرير</span></button>
+    <button data-act="rot" class="only-pdf"><svg><use href="#i-rot"/></svg><span>تدوير</span></button>
+    <button data-act="text"><svg><use href="#i-text"/></svg><span>رسالة</span></button>
+    <button data-act="img"><svg><use href="#i-img"/></svg><span>صورة</span></button>
+    <button data-act="merge"><svg><use href="#i-merge"/></svg><span>دمج</span></button>
+    <button data-act="undo" class="only-pdf" disabled><svg><use href="#i-undo"/></svg><span>تراجع</span></button>
+  </nav>
+
+  <!-- شريط التنسيق في وضع التحرير -->
+  <div class="fmt" id="fmt" hidden>
+    <button data-cmd="bold" aria-label="عريض"><b>ع</b></button>
+    <button data-cmd="italic" aria-label="مائل"><i>م</i></button>
+    <button data-cmd="underline" aria-label="تسطير"><u>س</u></button>
+    <span class="sep"></span>
+    <button data-cmd="smaller" aria-label="تصغير الخط">أ−</button>
+    <button data-cmd="bigger" aria-label="تكبير الخط">أ+</button>
+    <span class="sep"></span>
+    <button data-cmd="justifyRight" aria-label="محاذاة لليمين"><svg><use href="#i-ar"/></svg></button>
+    <button data-cmd="justifyCenter" aria-label="توسيط"><svg><use href="#i-ac"/></svg></button>
+    <button data-cmd="justifyFull" aria-label="ضبط الطرفين"><svg><use href="#i-aj"/></svg></button>
+    <button data-cmd="justifyLeft" aria-label="محاذاة لليسار"><svg><use href="#i-al"/></svg></button>
+    <button data-cmd="insertUnorderedList" aria-label="قائمة نقطية"><svg><use href="#i-list"/></svg></button>
+    <span class="sep"></span>
+    <button data-cmd="undo" aria-label="تراجع"><svg><use href="#i-undo"/></svg></button>
+  </div>
+
+  <div id="stage" class="stage">
+    <div id="pages" class="pages" dir="ltr"></div>
+    <article id="doc" class="doc-page" hidden></article>
+  </div>
+
+  <button id="pagePill" class="page-pill" hidden>صفحة <b id="pgNow">1</b> من <b id="pgAll">1</b></button>
+
+  <!-- شريط العنصر الموضوع على صفحة PDF -->
+  <div id="placeBar" class="place-bar" hidden>
+    <span>اسحبه إلى مكانه، وكبّره من زاويته</span>
+    <button id="placeOk" class="btn btn-gold btn-sm"><svg><use href="#i-check"/></svg>ثبّت</button>
+    <button id="placeNo" class="btn btn-ghost btn-sm"><svg><use href="#i-x"/></svg>إلغاء</button>
+  </div>
+
+  <!-- شريط الصورة المختارة في وورد -->
+  <div id="imgBar" class="place-bar img-bar" hidden>
+    <button data-img="-" class="btn btn-ghost btn-sm">أصغر</button>
+    <button data-img="+" class="btn btn-ghost btn-sm">أكبر</button>
+    <button data-img="del" class="btn btn-ghost btn-sm danger"><svg><use href="#i-trash"/></svg>احذف</button>
+  </div>
+  <input id="imgPick" type="file" accept="image/*" hidden>
+  <input id="mergePick" type="file" multiple hidden>
+</section>
+
+<!-- النوافذ -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h3 id="sheetTitle"></h3>
+    <div id="sheetBody"></div>
+    <div id="sheetBtns" class="sheet-btns"></div>
+  </div>
+</div>
+
+<div id="busy" class="busy" hidden><div class="spin"></div><p id="busyMsg">يجري فتح الملف…</p></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{ "name": "oldwebview", "private": true, "type": "module",
+  "dependencies": { "esbuild": "0.24.2", "core-js": "3.39.0" } }
